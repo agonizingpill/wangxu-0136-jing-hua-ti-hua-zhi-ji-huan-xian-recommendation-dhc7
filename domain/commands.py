@@ -1,5 +1,5 @@
 """Operating permissions and route names for the service."""
-from domain import jacquard_motifs, spool_lots, loom_positions, weave_orders, loom_tickets
+from domain import jacquard_motifs, spool_lots, loom_positions, weave_orders, loom_tickets, loom_shifts
 
 ALL = ('admin', 'operator', 'viewer')
 TEAM = ('admin', 'operator')
@@ -38,6 +38,11 @@ OPERATIONS = {
     'revisions-loom-ticket': (loom_tickets.revisions, TEAM),
     'get-loom-ticket': (loom_tickets.current, ALL),
     'reserve-loom-turn': (loom_tickets.evaluate, TEAM),
+    'plan-shift-sheet': (loom_shifts.plan, ALL),
+    'issue-shift-sheet': (loom_shifts.issue, TEAM),
+    'get-shift-sheet': (loom_shifts.current, ALL),
+    'browse-shift-sheet': (loom_shifts.browse, ALL),
+    'revisions-shift-sheet': (loom_shifts.revisions, TEAM),
 }
 
 # Mutable evidence, revocations and revisions must be checked on every request.
